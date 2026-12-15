@@ -226,8 +226,12 @@ section[id]{scroll-margin-top:96px}
 .mesa-list{padding:8px 22px 16px;list-style:none;margin:0}
 .mesa-item{display:flex;align-items:center;gap:13px;padding:13px 0;border-bottom:1px dashed rgba(214,226,244,.12)}
 .mesa-item:last-child{border-bottom:0}
-.mesa-avatar{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2.5px rgba(240,160,45,.6)}
-.mesa-avatar.teal{box-shadow:0 0 0 2.5px rgba(47,163,139,.6)}
+.mesa-avatar-slot{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.mesa-avatar-slot .mesa-avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2.5px rgba(240,160,45,.6)}
+.mesa-avatar-slot.teal .mesa-avatar{box-shadow:0 0 0 2.5px rgba(47,163,139,.6)}
+.mesa-avatar-slot.grey .mesa-avatar{box-shadow:0 0 0 2.5px rgba(142,151,163,.6)}
+.mesa-avatar-slot.empty{background:rgba(214,226,244,.04);border:1.5px dashed rgba(214,226,244,.28)}
+.mesa-avatar-slot.empty::after{content:attr(data-initials);font-size:.72rem;font-weight:800;color:rgba(214,226,244,.5);letter-spacing:.04em}
 .mesa-body{flex:1;min-width:0}
 .mesa-name{font-size:.93rem;font-weight:800;color:#f1f4fa;line-height:1.3}
 .mesa-role{font-size:.74rem;color:var(--muted);margin-top:2px;line-height:1.5}
@@ -724,32 +728,32 @@ section[id]{scroll-margin-top:96px}
         </div>
         <ul class="mesa-list" aria-label="Membros eleitos pelos empregados">
           <li class="mesa-item">
-            <img class="mesa-avatar" src="fotos/socorro.jpg" alt="" loading="lazy">
+            <span class="mesa-avatar-slot" data-initials="SM"><img class="mesa-avatar" src="fotos/socorro.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('empty');this.remove()"></span>
             <div class="mesa-body"><div class="mesa-name">Socorro Moura de Lima</div><div class="mesa-role">Vice-Presidente · Titular · Chapa 13</div></div>
             <div class="mesa-votes"><b>38</b><span>votos · 24,2%</span></div>
           </li>
           <li class="mesa-item">
-            <img class="mesa-avatar" src="fotos/bruno.jpg" alt="" loading="lazy">
+            <span class="mesa-avatar-slot" data-initials="BM"><img class="mesa-avatar" src="fotos/bruno.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('empty');this.remove()"></span>
             <div class="mesa-body"><div class="mesa-name">Bruno Miranda da Silva</div><div class="mesa-role">Titular · Chapa 14</div></div>
             <div class="mesa-votes"><b>30</b><span>votos · 19,1%</span></div>
           </li>
           <li class="mesa-item">
-            <img class="mesa-avatar" src="fotos/alirio.jpg" alt="" loading="lazy">
+            <span class="mesa-avatar-slot" data-initials="AO"><img class="mesa-avatar" src="fotos/alirio.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('empty');this.remove()"></span>
             <div class="mesa-body"><div class="mesa-name">Alirio Oliveira Lima</div><div class="mesa-role">Titular · Chapa 02</div></div>
             <div class="mesa-votes"><b>27</b><span>votos · 17,2%</span></div>
           </li>
           <li class="mesa-item">
-            <img class="mesa-avatar" src="fotos/alzenir.jpg" alt="" loading="lazy">
+            <span class="mesa-avatar-slot" data-initials="AS"><img class="mesa-avatar" src="fotos/alzenir.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('empty');this.remove()"></span>
             <div class="mesa-body"><div class="mesa-name">Alzenir Lima da Silva</div><div class="mesa-role">Titular · Chapa 03</div></div>
             <div class="mesa-votes"><b>22</b><span>votos · 14,0%</span></div>
           </li>
           <li class="mesa-item">
-            <img class="mesa-avatar teal" src="fotos/josenilda.jpg" alt="" loading="lazy">
+            <span class="mesa-avatar-slot teal" data-initials="JS"><img class="mesa-avatar" src="fotos/josenilda.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('empty');this.remove()"></span>
             <div class="mesa-body"><div class="mesa-name">Josenilda da Silva Santos Carvalho</div><div class="mesa-role">Suplente · Chapa 07</div></div>
             <div class="mesa-votes"><b>16</b><span>votos · 10,2%</span></div>
           </li>
           <li class="mesa-item">
-            <img class="mesa-avatar teal" src="fotos/felipe.jpg" alt="" loading="lazy">
+            <span class="mesa-avatar-slot teal" data-initials="FP"><img class="mesa-avatar" src="fotos/felipe.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('empty');this.remove()"></span>
             <div class="mesa-body"><div class="mesa-name">Felipe Campos Rocha</div><div class="mesa-role">Suplente · Chapa 01</div></div>
             <div class="mesa-votes"><b>9</b><span>votos · 5,7%</span></div>
           </li>
@@ -763,22 +767,22 @@ section[id]{scroll-margin-top:96px}
         </div>
         <ul class="mesa-list" aria-label="Representantes designados pelo empregador">
           <li class="mesa-item">
-            <div class="mesa-body"><div class="mesa-name">Fernanda Cozeli Dias</div><span class="badge-role">Presidente — titular</span></div>
+            <span class="mesa-avatar-slot" data-initials="FC"><img class="mesa-avatar" src="fotos/indicado-fernanda-cozeli.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('empty');this.remove()"></span><div class="mesa-body"><div class="mesa-name">Fernanda Cozeli Dias</div><span class="badge-role">Presidente — titular</span></div>
           </li>
           <li class="mesa-item">
-            <div class="mesa-body"><div class="mesa-name">Brenda Jayne Lima de Farias</div><span class="badge-role">Titular · 1º indicado</span></div>
+            <span class="mesa-avatar-slot" data-initials="BJ"><img class="mesa-avatar" src="fotos/indicado-brenda-jayne.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('empty');this.remove()"></span><div class="mesa-body"><div class="mesa-name">Brenda Jayne Lima de Farias</div><span class="badge-role">Titular · 1º indicado</span></div>
           </li>
           <li class="mesa-item">
-            <div class="mesa-body"><div class="mesa-name">Marcus Vinicius Souza Mendes</div><span class="badge-role">Titular · 2º indicado</span></div>
+            <span class="mesa-avatar-slot" data-initials="MV"><img class="mesa-avatar" src="fotos/indicado-marcus-vinicius.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('empty');this.remove()"></span><div class="mesa-body"><div class="mesa-name">Marcus Vinicius Souza Mendes</div><span class="badge-role">Titular · 2º indicado</span></div>
           </li>
           <li class="mesa-item">
-            <div class="mesa-body"><div class="mesa-name">Fábio Sérgio Barbosa dos Santos</div><span class="badge-role">Titular · 3º indicado</span></div>
+            <span class="mesa-avatar-slot" data-initials="FS"><img class="mesa-avatar" src="fotos/indicado-fabio-sergio.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('empty');this.remove()"></span><div class="mesa-body"><div class="mesa-name">Fábio Sérgio Barbosa dos Santos</div><span class="badge-role">Titular · 3º indicado</span></div>
           </li>
           <li class="mesa-item">
-            <div class="mesa-body"><div class="mesa-name">Fernanda Teixeira de Araújo</div><span class="badge-role grey">Suplente · 4º indicado · 2ª secretária</span></div>
+            <span class="mesa-avatar-slot grey" data-initials="FT"><img class="mesa-avatar" src="fotos/indicado-fernanda-teixeira.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('empty');this.remove()"></span><div class="mesa-body"><div class="mesa-name">Fernanda Teixeira de Araújo</div><span class="badge-role grey">Suplente · 4º indicado · 2ª secretária</span></div>
           </li>
           <li class="mesa-item">
-            <div class="mesa-body"><div class="mesa-name">Thalisson Danilo Moraes e Silva</div><span class="badge-role grey">Suplente · 5º indicado · 1º secretário</span></div>
+            <span class="mesa-avatar-slot grey" data-initials="TD"><img class="mesa-avatar" src="fotos/indicado-thalisson-danilo.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('empty');this.remove()"></span><div class="mesa-body"><div class="mesa-name">Thalisson Danilo Moraes e Silva</div><span class="badge-role grey">Suplente · 5º indicado · 1º secretário</span></div>
           </li>
         </ul>
       </div>
@@ -786,6 +790,10 @@ section[id]{scroll-margin-top:96px}
     <p class="ranking-foot note reveal" style="margin-top:18px">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="15" height="15"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
       Secretariado: 1º secretário — Thalisson Danilo Moraes e Silva · 2ª secretária — Fernanda Teixeira de Araújo (ambos membros suplentes — NR-5).
+    </p>
+    <p class="ranking-foot note reveal" style="margin-top:10px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="15" height="15"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>
+      Retratos dos 06 indicados pelo empregador: aguardando as fotos. Enquanto não chegarem, os avatares mostram iniciais.
     </p>
   </div>
 </section>

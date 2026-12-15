@@ -29,6 +29,12 @@ O código **não precisa ser editado**: os nomes dos arquivos são fixos e funci
 | Arquivo | O que é | Como atualizar |
 | :--- | :--- | :--- |
 | **`fotos/socorro.jpg`** | Foto de perfil — Socorro Moura de Lima (1º · Vice-Presidente) | Repita o upload com o **mesmo nome** |
+| **`fotos/indicado-fernanda-cozeli.jpg`** | Foto de perfil — Fernanda Cozeli Dias (Presidente — titular · indicada pelo empregador) | Repita o upload com o **mesmo nome** |
+| **`fotos/indicado-brenda-jayne.jpg`** | Foto de perfil — Brenda Jayne Lima de Farias (Titular · 1º indicado) | Repita o upload com o **mesmo nome** |
+| **`fotos/indicado-marcus-vinicius.jpg`** | Foto de perfil — Marcus Vinicius Souza Mendes (Titular · 2º indicado) | Repita o upload com o **mesmo nome** |
+| **`fotos/indicado-fabio-sergio.jpg`** | Foto de perfil — Fábio Sérgio Barbosa dos Santos (Titular · 3º indicado) | Repita o upload com o **mesmo nome** |
+| **`fotos/indicado-fernanda-teixeira.jpg`** | Foto de perfil — Fernanda Teixeira de Araújo (Suplente · 4º indicado · 2ª secretária) | Repita o upload com o **mesmo nome** |
+| **`fotos/indicado-thalisson-danilo.jpg`** | Foto de perfil — Thalisson Danilo Moraes e Silva (Suplente · 5º indicado · 1º secretário) | Repita o upload com o **mesmo nome** |
 | **`fotos/bruno.jpg`** | Foto de perfil — Bruno Miranda da Silva (2º · Titular) | Repita o upload com o **mesmo nome** |
 | **`fotos/alirio.jpg`** | Foto de perfil — Alirio Oliveira Lima (3º · Titular) | Repita o upload com o **mesmo nome** |
 | **`fotos/alzenir.jpg`** | Foto de perfil — Alzenir Lima da Silva (4º · Titular) | Repita o upload com o **mesmo nome** |
@@ -44,6 +50,14 @@ O código **não precisa ser editado**: os nomes dos arquivos são fixos e funci
 | **`docs/ata-apuracao.pdf`** | Ata de Apuração extraordinária — **Nº 13/2026** | Troque o PDF, mesmo nome |
 | **`docs/oficio-sinelpa.pdf`** | Ofício ao SINELPA — **Nº 73/2026** (prorrogação da votação) | Troque o PDF, mesmo nome |
 | **`docs/comprovante-entrega.pdf`** | Comprovante de entrega da Ata de Apuração (Nº 13/2026) | Troque o PDF, mesmo nome |
+
+### Após a assinatura das atas
+
+Quando os documentos forem reapresentados com as assinaturas, troque **os mesmos
+arquivos** em `docs/` (mesmos nomes) — a página, os cards de download e o rodapé
+vão passar a servir as versões atualizadas automaticamente. A pasta é a única fonte
+do site: não é preciso editar o `index.html`, nem os PDFs enviados de volta são
+referenciados em outro lugar.
 | **`videos/video.mp4`** | Vídeo exibido na seção "Vídeo" | Troque o arquivo, mesmo nome |
 
 ### Especificidades técnicas das imagens
@@ -52,7 +66,13 @@ O código **não precisa ser editado**: os nomes dos arquivos são fixos e funci
   formato JPEG (.jpg). A ficha é exibida num círculo — a foto precisa centralizar a face.
 - **Posters (retrato):** ~2:3 (ex.: 1200×1700), JPEG.
 - **Posters (paisagem):** 16:10 (ex.: 1600×1000), JPEG.
-- Formato e nome exatos (maiúsculas/minúsculas contam — mantenha tudo em minúsculas).
+- Formato e nome exatos:
+  - fotos dos **eleitos**: `fotos/<nome>.jpg` (`socorro.jpg`, `bruno.jpg`, `alirio.jpg`, `alzenir.jpg`, `josenilda.jpg`, `felipe.jpg`, `rubens.jpg`, `paulo.jpg`)
+  - fotos dos **06 indicados pelo empregador**: `fotos/indicado-<nome>.jpg` (`indicado-fernanda-cozeli.jpg`, `indicado-brenda-jayne.jpg`, `indicado-marcus-vinicius.jpg`, `indicado-fabio-sergio.jpg`, `indicado-fernanda-teixeira.jpg`, `indicado-thalisson-danilo.jpg`)
+
+  Enquanto o arquivo não existir, o avatar mostra iniciais (`SM`, `FC`, `BJ`…) num anel tracejado — a página nunca quebra.
+
+- Nomes em minúsculas, com underscore, sem acentos nem espaços.
 - O vídeo deve ser **MP4, 16:9, muted (sem áudio)** — ele toca automaticamente em quem
   rola até a seção, sem som.
 
