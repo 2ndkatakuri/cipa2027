@@ -1,7 +1,7 @@
 # CIPA ELEITA — Gestão 2026/2027 · Grupo QualityMax
 
 Landing page de divulgação do resultado oficial da eleição dos representantes dos
-empregados na **CIPA — Gestão 2026/2027** (Grupo QualityMax · UHE Belo Monte | UHE Pimental).
+empregados na **CIPA — Gestão 2026/2027** (Grupo QualityMax · Segurança Serviços e Facilities).
 
 **Somente HTML + CSS + JS inline. Sem build. Sem CDNs. Sem dependências externas.**
 
@@ -28,6 +28,7 @@ O código **não precisa ser editado**: os nomes dos arquivos são fixos e funci
 
 | Arquivo | O que é | Como atualizar |
 | :--- | :--- | :--- |
+| **`fotos/logo.webp`** | Logotipo oficial QUALITYMAX (white chip no header/footer) | Troque o arquivo, mesmo nome |
 | **`fotos/socorro.jpg`** | Foto de perfil — Socorro Moura de Lima (1º · Vice-Presidente) | Repita o upload com o **mesmo nome** |
 | **`fotos/indicado-fernanda-cozeli.jpg`** | Foto de perfil — Fernanda Cozeli Dias (Presidente — titular · indicada pelo empregador) | Repita o upload com o **mesmo nome** |
 | **`fotos/indicado-brenda-jayne.jpg`** | Foto de perfil — Brenda Jayne Lima de Farias (Titular · 1º indicado) | Repita o upload com o **mesmo nome** |
@@ -98,11 +99,15 @@ referenciados em outro lugar.
 
 | Token | Hex |
 | :--- | :--- |
-| Azul Profundo (fundo) | `#0C1B33` |
-| Azul Médio (cards) | `#122649` |
-| Laranja (titulares/destaque) | `#F0A02D` |
+| Verde Profundo (fundo) | `#0D1F2C` |
+| Verde-carvão (cards) | `#152B3C` |
+| Verde CIPA (titulares/destaque) | `#19B25C` |
 | Verde-água (suplentes) | `#2FA38B` |
 | Cinza (não eleitos) | `#8E97A3` |
+
+> A identidade visual segue o poster oficial da CIPA (verde CIPA + azul-petróleo + branco):
+> favicon = cruz CIPA em círculo verde; logo = selo QUALITYMAX two-tone
+> (white "QUALITY" + verde-claro "MAX").
 
 ---
 
