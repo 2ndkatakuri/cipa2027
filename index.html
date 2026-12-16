@@ -280,7 +280,7 @@ section[id]{scroll-margin-top:96px}
 .train-grid{display:grid;grid-template-columns:1.18fr 1fr;gap:20px;align-items:stretch}
 @media(max-width:920px){.train-grid{grid-template-columns:1fr}}
 .train-video-wrap{position:relative;border-radius:20px;overflow:hidden;background:var(--navy-950);border:1px solid var(--hairline);box-shadow:var(--shadow-lg);aspect-ratio:16/9}
-.train-video-wrap video{position:absolute;inset:0;width:100%;height:100%;display:block;background:var(--navy-950)}
+.train-video-wrap .train-embed{position:absolute;left:0;top:0;width:100%;height:100%;border:0;background:#000}
 .train-video-fallback{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;text-align:center;padding:26px;background:radial-gradient(880px 430px at 50% -14%,rgba(25,178,92,.17),transparent 62%),linear-gradient(180deg,#0b1e2a 0%,#08161f 60%,#06121a 100%)}
 .train-video-fallback b{font-size:1.05rem;color:#f2f5fa;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
 .train-video-fallback span{font-size:.86rem;color:#c3d2e2;max-width:400px;line-height:1.55}
@@ -909,14 +909,11 @@ section[id]{scroll-margin-top:96px}
     </div>
 
     <div class="train-grid reveal" data-delay="2">
-      <figure class="train-video-wrap">
-        <video id="trainVideo" preload="metadata" playsinline controls aria-label="Gravação do treinamento online">
-          <source src="videos/treinamento-gravacao.mp4" type="video/mp4" onerror="this.closest('.train-video-wrap').classList.remove('has-video')">
-        </video>
+      <figure class="train-video-wrap" id="trainVideoWrap">
         <div class="train-video-fallback" id="trainVideoFallback">
           <span class="chip-logo"><img src="fotos/logo.webp" alt=""></span>
           <b>Gravação do treinamento</b>
-          <span>Em disponibilização. Quando o arquivo for publicado em <code>videos/treinamento-gravacao.mp4</code>, ele será exibido aqui automaticamente.</span>
+          <span>Em disponibilização. Quando o link do vídeo for publicado em <code>videos/treinamento-gravacao.url</code> (YouTube, Vimeo ou similar), o vídeo será exibido aqui automaticamente.</span>
         </div>
       </figure>
 
@@ -1181,14 +1178,40 @@ section[id]{scroll-margin-top:96px}
     counters.forEach(runCounter);
   }
 
-  /* ---- treinamento: mostra a gravação quando o arquivo existir ---- */
-  var trainVideo = document.getElementById('trainVideo');
-  if (trainVideo){
-    var mark = function(){ trainVideo.closest('.train-video-wrap').classList.add('has-video'); };
-    trainVideo.addEventListener('canplay', mark);
-    trainVideo.addEventListener('loadeddata', mark);
-    trainVideo.addEventListener('error', function(){ /* fallback fica visível */ });
-    if (trainVideo.readyState >= 2) mark();
+  /* ---- treinamento: embute a gravação hospedada quando o arquivo .url existir ---- */
+  var trainWrap = document.getElementById('trainVideoWrap');
+  if (trainWrap){
+    var normalizeEmbed = function(url){
+      url = (url || '').trim();
+      if(!url) return '';
+      var m;
+      m = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([\w-]{11})/);
+      if (m) return 'https://www.youtube.com/embed/' + m[1] + '?rel=0';
+      m = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+      if (m) return 'https://player.vimeo.com/video/' + m[1];
+      m = url.match(/loom\.com\/(?:share|embed|live)\/([\w-]+)/);
+      if (m) return 'https://www.loom.com/embed/' + m[1];
+      if (/^https?:\/\//i.test(url)) return url;
+      return '';
+    };
+    fetch('videos/treinamento-gravacao.url')
+      .then(function(r){ return r.ok ? r.text() : Promise.reject(r.status); })
+      .then(function(txt){
+        var src = normalizeEmbed(txt);
+        if (!src) throw new Error('empty');
+        var ifr = document.createElement('iframe');
+        ifr.className = 'train-embed';
+        ifr.src = src;
+        ifr.title = 'Gravação do treinamento online';
+        ifr.setAttribute('loading', 'lazy');
+        ifr.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen');
+        ifr.setAttribute('allowfullscreen', '');
+        var fb = document.getElementById('trainVideoFallback');
+        if (fb) fb.style.display = 'none';
+        trainWrap.appendChild(ifr);
+        trainWrap.classList.add('has-video');
+      })
+      .catch(function(){ /* fallback fica visível */ });
   }
 
   /* ---- video play/pause por scroll ---- */

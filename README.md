@@ -61,7 +61,7 @@ do site: não é preciso editar o `index.html`, nem os PDFs enviados de volta s�
 referenciados em outro lugar.
 | **`docs/treinamento-cipa-completo.pdf`** | Material de apoio — deck do treinamento CIPA (22 slides, PDF) | Troque o PDF, mesmo nome |
 | **`docs/ata-treinamento.pdf`** | Ata de Treinamento Online (EAD) — **Nº 15/2026** · 16/12/2026 · 8h | Troque o PDF, mesmo nome |
-| **`videos/treinamento-gravacao.mp4`** | Gravação do treinamento online (EAD) — seção "Treinamento" | Publique o arquivo com **mesmo nome** (MP4, 16:9); enquanto ausente, a seção mostra um placeholder |
+| **`videos/treinamento-gravacao.url`** | Gravação do treinamento online (EAD) — seção "Treinamento". Arquivo de **1 linha** com o link do vídeo (YouTube/Vimeo/Loom ou URL de embed). Até ser publicado, o site mostra um placeholder. | Crie/substitua o arquivo com o mesmo nome (texto simples). O embed é relativo ao site — precisa do site publicado (Vercel) ou de `python3 -m http.server` local |
 | **`videos/video.mp4`** | Vídeo exibido na seção "Vídeo" | Troque o arquivo, mesmo nome |
 
 ### Especificidades técnicas das imagens
@@ -83,6 +83,14 @@ referenciados em outro lugar.
 > ⚠️ Se um arquivo faltar, a página continua funcionando: a seção "Vídeo" e a galeria
 > mostram imagens/fundos vazios (nunca quebram o layout). Edite os nomes **somente**
 > se você também editar o `index.html` para os mesmos caminhos.
+>
+> **Vídeo da gravação do treinamento:** a gravação é hospedada fora do
+> repositório (YouTube/Vimeo/Loom) — ela pode ter centenas de MB e não pode
+> entrar no GitHub/Vercel como arquivo estático. Publique, portanto, um
+> arquivo de texto `videos/treinamento-gravacao.url` contendo a URL do vídeo.
+> O site converte URLs de visualização (`/watch?v=`, `youtu.be`, `/shorts/`,
+> `/share/`) em URLs de embed automaticamente. O embed requer o site hospedado
+> (http/https) — no preview local `file://` o fallback permanece visível.
 
 ---
 
@@ -96,7 +104,7 @@ referenciados em outro lugar.
 ├── docs/               ← PDFs oficiais (atas, ofício, comprovante, ata do treinamento + deck)
 └── videos/
     ├── video.mp4       ← vídeo de divulgação (16:9, muted)
-    └── treinamento-gravacao.mp4  ← gravação do treinamento online (16:9; placeholder até ser publicado)
+    └── treinamento-gravacao.url  ← link da gravação do treinamento (1 linha; placeholder até ser publicado)
 ```
 
 ## Cores e identidade visual
