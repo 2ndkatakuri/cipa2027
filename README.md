@@ -59,6 +59,9 @@ arquivos** em `docs/` (mesmos nomes) — a página, os cards de download e o rod
 vão passar a servir as versões atualizadas automaticamente. A pasta é a única fonte
 do site: não é preciso editar o `index.html`, nem os PDFs enviados de volta são
 referenciados em outro lugar.
+| **`docs/treinamento-cipa-completo.pdf`** | Material de apoio — deck do treinamento CIPA (22 slides, PDF) | Troque o PDF, mesmo nome |
+| **`docs/ata-treinamento.pdf`** | Ata de Treinamento Online (EAD) — **Nº 15/2026** · 16/12/2026 · 8h | Troque o PDF, mesmo nome |
+| **`videos/treinamento-gravacao.mp4`** | Gravação do treinamento online (EAD) — seção "Treinamento" | Publique o arquivo com **mesmo nome** (MP4, 16:9); enquanto ausente, a seção mostra um placeholder |
 | **`videos/video.mp4`** | Vídeo exibido na seção "Vídeo" | Troque o arquivo, mesmo nome |
 
 ### Especificidades técnicas das imagens
@@ -90,9 +93,10 @@ referenciados em outro lugar.
 ├── index.html          ← página (o único arquivo de código)
 ├── vercel.json         ← config do deploy estático (headers, cache)
 ├── fotos/              ← retratos dos candidatos + posters oficiais
-├── docs/               ← PDFs oficiais (atas, ofício, comprovante)
+├── docs/               ← PDFs oficiais (atas, ofício, comprovante, ata do treinamento + deck)
 └── videos/
-    └── video.mp4       ← vídeo de divulgação (16:9, muted)
+    ├── video.mp4       ← vídeo de divulgação (16:9, muted)
+    └── treinamento-gravacao.mp4  ← gravação do treinamento online (16:9; placeholder até ser publicado)
 ```
 
 ## Cores e identidade visual

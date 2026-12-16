@@ -267,6 +267,40 @@ section[id]{scroll-margin-top:96px}
 .gallery figcaption b{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:#f3f6fb;font-weight:800}
 .gallery figcaption span{font-size:.68rem;color:#c3cede;font-weight:700;letter-spacing:.06em}
 
+
+/* ============ TREINAMENTO ============ */
+.train-status{display:flex;align-items:center;justify-content:center;margin:-6px 0 20px}
+.train-status-pill{display:inline-flex;align-items:center;gap:11px;background:linear-gradient(160deg,rgba(25,178,92,.22),rgba(14,149,74,.16));border:1px solid rgba(25,178,92,.5);color:#b9f3cf;font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:.8rem;padding:12px 26px;border-radius:999px;box-shadow:0 12px 34px rgba(14,149,74,.24)}
+.train-status-pill svg{width:18px;height:18px;color:#43e08f}
+.train-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 auto 26px;max-width:980px}
+@media(max-width:860px){.train-meta{grid-template-columns:repeat(2,1fr)}}
+.train-chip{background:rgba(18,38,73,.75);border:1px solid var(--hairline);border-radius:15px;padding:16px 18px;backdrop-filter:blur(8px)}
+.train-chip .k{display:block;font-size:.64rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#8fa0b8;margin-bottom:7px}
+.train-chip b{display:block;font-size:.98rem;color:#f0f3fa;font-weight:800;line-height:1.4}
+.train-grid{display:grid;grid-template-columns:1.18fr 1fr;gap:20px;align-items:stretch}
+@media(max-width:920px){.train-grid{grid-template-columns:1fr}}
+.train-video-wrap{position:relative;border-radius:20px;overflow:hidden;background:var(--navy-950);border:1px solid var(--hairline);box-shadow:var(--shadow-lg);aspect-ratio:16/9}
+.train-video-wrap video{position:absolute;inset:0;width:100%;height:100%;display:block;background:var(--navy-950)}
+.train-video-fallback{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;text-align:center;padding:26px;background:radial-gradient(880px 430px at 50% -14%,rgba(25,178,92,.17),transparent 62%),linear-gradient(180deg,#0b1e2a 0%,#08161f 60%,#06121a 100%)}
+.train-video-fallback b{font-size:1.05rem;color:#f2f5fa;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.train-video-fallback span{font-size:.86rem;color:#c3d2e2;max-width:400px;line-height:1.55}
+.train-video-fallback code{background:rgba(25,178,92,.15);border:1px solid rgba(25,178,92,.35);color:#a8f0c4;padding:2px 8px;border-radius:6px;font-size:.78rem;font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
+.train-video-fallback .chip-logo{background:#fff;border-radius:12px;padding:10px 16px 8px;box-shadow:0 12px 28px rgba(0,0,0,.45)}
+.train-video-fallback .chip-logo img{display:block;height:32px;width:auto}
+.train-video-wrap.has-video .train-video-fallback{display:none}
+.train-cards{display:flex;flex-direction:column;justify-content:center;gap:14px}
+.train-card{display:flex;align-items:center;gap:15px;background:rgba(8,22,42,.78);border:1px solid var(--hairline);border-radius:16px;padding:18px 20px;text-align:left;transition:transform .2s,border-color .2s,background .2s}
+.train-card:hover{transform:translateY(-3px);border-color:rgba(25,178,92,.55);background:rgba(10,26,50,.9)}
+.train-card-icon{flex:none;width:52px;height:52px;border-radius:14px;background:linear-gradient(150deg,var(--green),var(--green-deep));display:grid;place-items:center;color:var(--navy-950);box-shadow:0 10px 20px rgba(25,178,92,.3)}
+.train-card-icon svg{width:24px;height:24px}
+.train-card-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.train-card-body b{font-size:.98rem;color:#f0f3fa;line-height:1.3;font-weight:800}
+.train-card-body span{font-size:.76rem;color:#93a2ba;line-height:1.45;letter-spacing:.02em}
+.train-card-dl{flex:none;display:inline-flex;flex-direction:column;align-items:center;gap:5px;font-size:.6rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--green-soft)}
+.train-card-dl svg{width:17px;height:17px}
+.train-note{margin:22px auto 0;display:flex;align-items:center;justify-content:center;gap:9px;text-align:center;color:#8fa0b8;font-size:.78rem;letter-spacing:.04em}
+.train-note svg{width:15px;height:15px;flex:none;color:#4fae7d}
+
 /* ============ VÍDEO ============ */
 .video-section{background:radial-gradient(800px 480px at 85% -10%,rgba(25,178,92,.12),transparent 65%)}
 .video-wrap{position:relative;max-width:880px;margin:0 auto;border-radius:20px;overflow:hidden;background:var(--navy-950);border:1px solid var(--hairline);box-shadow:var(--shadow-lg)}
@@ -369,6 +403,7 @@ section[id]{scroll-margin-top:96px}
         <li><a href="#resultados">Resultado</a></li>
         <li><a href="#ranking">Ranking</a></li>
         <li><a href="#cronograma">Cronograma</a></li>
+        <li><a href="#treinamento">Treinamento</a></li>
         <li><a href="#galeria">Galeria</a></li>
       </ul>
     </nav>
@@ -849,6 +884,63 @@ section[id]{scroll-margin-top:96px}
   </div>
 </section>
 
+
+<!-- ============ TREINAMENTO ============ -->
+<section id="treinamento" aria-label="Treinamento online — concluído">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <span class="eyebrow">Treinamento · NR-5</span>
+      <h2 class="section-title">Capacitação Online — <span class="hl">Concluída</span></h2>
+      <p class="section-sub">Etapa EAD finalizada em 16/12/2026 — 8h online (total das 16h com a etapa presencial de 17/12/2026).</p>
+    </div>
+
+    <div class="train-status reveal" role="status">
+      <span class="train-status-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>
+        Treinamento concluído
+      </span>
+    </div>
+
+    <div class="train-meta reveal" data-delay="1">
+      <div class="train-chip"><span class="k">Data</span><b>16/12/2026</b></div>
+      <div class="train-chip"><span class="k">Horário</span><b>08h00–12h00 · 13h00–17h00</b></div>
+      <div class="train-chip"><span class="k">Carga horária</span><b>8 (oito) horas — EAD</b></div>
+      <div class="train-chip"><span class="k">Plataforma</span><b>Microsoft Teams (webinar)</b></div>
+    </div>
+
+    <div class="train-grid reveal" data-delay="2">
+      <figure class="train-video-wrap">
+        <video id="trainVideo" preload="metadata" playsinline controls aria-label="Gravação do treinamento online">
+          <source src="videos/treinamento-gravacao.mp4" type="video/mp4" onerror="this.closest('.train-video-wrap').classList.remove('has-video')">
+        </video>
+        <div class="train-video-fallback" id="trainVideoFallback">
+          <span class="chip-logo"><img src="fotos/logo.webp" alt=""></span>
+          <b>Gravação do treinamento</b>
+          <span>Em disponibilização. Quando o arquivo for publicado em <code>videos/treinamento-gravacao.mp4</code>, ele será exibido aqui automaticamente.</span>
+        </div>
+      </figure>
+
+      <div class="train-cards">
+        <a class="train-card" href="docs/ata-treinamento.pdf" download>
+          <span class="train-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v6h6"/><path d="m9 14 2 2 4-4.5"/></svg></span>
+          <span class="train-card-body"><b>Ata do treinamento</b><span>Nº 15/2026 · 16/12/2026 · 8h EAD · selo de assinatura pendente</span></span>
+          <span class="train-card-dl">baixar<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></span>
+        </a>
+        <a class="train-card" href="docs/treinamento-cipa-completo.pdf" download>
+          <span class="train-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M8 11h8"/><path d="M8 15h5"/></svg></span>
+          <span class="train-card-body"><b>Material de apoio</b><span>Deck do treinamento — 22 slides (PDF) · NR-5 · 2026/2027</span></span>
+          <span class="train-card-dl">baixar<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></span>
+        </a>
+      </div>
+    </div>
+
+    <p class="train-note reveal" data-delay="3">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5"/><path d="M12 16h.01"/></svg>
+      Ata preliminar — após a assinatura dos envolvidos, será reapresentada com as assinaturas registradas.
+    </p>
+  </div>
+</section>
+
 <!-- ============ GALERIA ============ -->
 <section id="galeria" aria-label="Galeria de imagens">
   <div class="section-inner">
@@ -916,7 +1008,12 @@ section[id]{scroll-margin-top:96px}
           <span class="pdf-body"><span class="pdf-title">Ofício ao SINELPA — Nº 73/2026</span><span class="pdf-sub">Comunicação retroativa da prorrogação</span></span>
           <span class="pdf-dl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>PDF</span>
         </a>
-        <a class="pdf-card" href="docs/comprovante-entrega.pdf" download>
+        <a class="pdf-card" href="docs/ata-treinamento.pdf" download>
+          <span class="pdf-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v6h6"/><path d="m9 14 2 2 4-4.5"/></svg></span>
+          <span class="pdf-body"><span class="pdf-title">Ata de treinamento — Nº 15/2026</span><span class="pdf-sub">Treinamento online (EAD) · 16/12/2026</span></span>
+          <span class="pdf-dl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>PDF</span>
+        </a>
+                <a class="pdf-card" href="docs/comprovante-entrega.pdf" download>
           <span class="pdf-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/></svg></span>
           <span class="pdf-body"><span class="pdf-title">Comprovante de entrega</span><span class="pdf-sub">Ata nº 13/2026 · Gestão 2026/2027</span></span>
           <span class="pdf-dl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>PDF</span>
@@ -950,6 +1047,7 @@ section[id]{scroll-margin-top:96px}
         <li><a href="docs/ata-apuracao.pdf">Ata de apuração — Nº 13/2026</a></li>
         <li><a href="docs/oficio-sinelpa.pdf">Ofício ao SINELPA — Nº 73/2026</a></li>
         <li><a href="docs/comprovante-entrega.pdf">Comprovante de entrega — Nº 13/2026</a></li>
+        <li><a href="docs/ata-treinamento.pdf">Ata de treinamento — Nº 15/2026</a></li>
       </ul>
     </div>
     <div>
@@ -958,6 +1056,7 @@ section[id]{scroll-margin-top:96px}
         <li><a href="#resultados">Números-chave</a></li>
         <li><a href="#ranking">Ranking oficial</a></li>
         <li><a href="#cronograma">Cronograma</a></li>
+        <li><a href="#treinamento">Treinamento</a></li>
         <li><a href="#galeria">Galeria</a></li>
       </ul>
     </div>
@@ -1080,6 +1179,16 @@ section[id]{scroll-margin-top:96px}
     counters.forEach(function(node){ countIO.observe(node); });
   } else {
     counters.forEach(runCounter);
+  }
+
+  /* ---- treinamento: mostra a gravação quando o arquivo existir ---- */
+  var trainVideo = document.getElementById('trainVideo');
+  if (trainVideo){
+    var mark = function(){ trainVideo.closest('.train-video-wrap').classList.add('has-video'); };
+    trainVideo.addEventListener('canplay', mark);
+    trainVideo.addEventListener('loadeddata', mark);
+    trainVideo.addEventListener('error', function(){ /* fallback fica visível */ });
+    if (trainVideo.readyState >= 2) mark();
   }
 
   /* ---- video play/pause por scroll ---- */
